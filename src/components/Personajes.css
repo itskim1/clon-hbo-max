@@ -1,0 +1,110 @@
+.personajes-section {
+  width: 100%;
+  background-color: #000000;
+  padding: 60px 0; /* Espaciado arriba y abajo de la sección */
+  margin: 0;
+}
+
+.personajes-container {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+}
+
+/* Contenedor individual de cada columna (Foto + Textos) */
+.personaje-columna {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transition: flex 0.4s ease;
+}
+
+.personaje-columna:hover {
+  flex: 1.15; /* Hace que toda la columna se abra sutilmente */
+}
+
+/* El cuadro de la imagen */
+.personaje-card {
+  width: 100%;
+  height: 480px; /* Alto ideal de los pósters */
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  position: relative;
+  cursor: pointer;
+  border-bottom: 3px solid transparent;
+  transition: border-color 0.3s ease;
+}
+
+/* Al pasar el mouse, le da un pequeño sombreado interno a la foto */
+.personaje-columna:hover .personaje-card {
+  border-bottom: 3px solid #ffffff; /* Opcional: una línea guía como la app real */
+}
+
+.personaje-hover-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(to bottom, rgba(0,0,0,0) 70%, rgba(0,0,0,0.4) 100%);
+}
+
+/* Caja de textos ubicada debajo de la foto */
+.personaje-info {
+  width: 100%;
+  padding-top: 25px; /* Separación desde el borde inferior del póster */
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+  min-height: 100px; /* Espacio garantizado para que quepan 3 líneas de texto */
+  background-color: #000000;
+}
+
+/* Títulos principales (NIÑOS Y FAMILIA, CINE, etc.) */
+.txt-categoria {
+  color: #ffffff;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  text-transform: uppercase;
+  margin: 0 0 6px 0;
+  text-align: center;
+}
+
+/* Sub-etiquetas (MAX ORIGINAL, HBO ORIGINAL) */
+.txt-origen {
+  color: #797979; /* Gris oscuro para las marcas */
+  font-size: 9px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  margin-bottom: 4px;
+  text-transform: uppercase;
+}
+
+/* Nombre final del show (PEPPA PIG, etc.) */
+.txt-subtitulo {
+  color: #9e9e9e; /* Gris claro */
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin: 0;
+  text-align: center;
+}
+
+/* Responsivo por si se achica el navegador */
+@media (max-width: 900px) {
+  .personajes-container {
+    flex-direction: column;
+  }
+  .personaje-columna {
+    width: 100%;
+    margin-bottom: 30px;
+  }
+  .personaje-card {
+    height: 300px;
+  }
+}

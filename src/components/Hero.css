@@ -1,0 +1,102 @@
+.hero-container {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  background-image: url('/fondo.png'); 
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* Mantenemos el brillo original de tu captura */
+  filter: brightness(1) contrast(1); 
+  
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* El degradado oscuro sutil */
+.hero-overlay {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(
+    to bottom,
+    rgba(0, 0, 0, 0.1) 0%,     
+    rgba(0, 0, 0, 0.2) 60%,    
+    rgba(0, 0, 0, 0.85) 100%   /* Oscurece el final para que se note el texto de abajo */
+  );
+  z-index: 1;
+}
+
+/* Caja contenedora */
+.hero-content {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px; /* Distancia ideal entre el precio y el botón */
+}
+
+/* El truco: Este bloque empuja el texto exactamente debajo del logo de tu fondo */
+.logo-spacer {
+  height: 160px; /* Si ves que el texto queda muy arriba o muy abajo, cambia este número */
+  width: 100%;
+}
+
+/* El texto del precio */
+.hero-price {
+  font-size: 19px;
+  color: #ffffff;
+  font-weight: 400;
+  letter-spacing: 0.5px;
+  text-shadow: 2px 2px 8px rgba(0, 0, 0, 0.9); /* Sombra para que no se pierda con el collage */
+}
+
+.hero-price strong {
+  font-size: 21px;
+  font-weight: bold;
+}
+
+/* Botón "Suscríbete Ahora" */
+.btn-hero-subscribe {
+  background-color: #ffffff;
+  color: #000000;
+  border: none;
+  padding: 14px 45px; 
+  border-radius: 25px;
+  font-size: 13px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  cursor: pointer;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-hero-subscribe:hover {
+  transform: scale(1.03);
+  background-color: #f3f3f3;
+}
+
+/* Texto inferior fijo "ELIGE EL MEJOR PLAN PARA TI" */
+.hero-footer-text {
+  position: absolute;
+  bottom: 45px; 
+  z-index: 2;
+  width: 100%;
+}
+
+.hero-footer-text h2 {
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  color: #ffffff;
+}
